@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tran Ngoc Trong - Senior Mobile Engineer</title>
+
+    <!-- Google Fonts - Roboto (Material Design) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Material Design Color Palette */
+            --primary: #1976D2;
+            --primary-dark: #1565C0;
+            --primary-light: #BBDEFB;
+            --secondary: #FF6F00;
+            --secondary-light: #FFE0B2;
+            --surface: #FFFFFF;
+            --background: #FAFAFA;
+            --error: #D32F2F;
+            --on-primary: #FFFFFF;
+            --on-surface: #212121;
+            --on-surface-secondary: #757575;
+            --divider: #BDBDBD;
+
+            /* Elevation shadows */
+            --shadow-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+            --shadow-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+            --shadow-4: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--on-surface);
+            line-height: 1.6;
+        }
+
+        /* App Bar */
+        .app-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: var(--primary);
+            color: var(--on-primary);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: var(--shadow-2);
+            z-index: 1000;
+        }
+
+        .app-bar h1 {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.15px;
+        }
+
+        .app-bar-spacer {
+            height: 64px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--on-primary);
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .hero-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: var(--surface);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-3);
+            overflow: hidden;
+        }
+
+        .hero-avatar .material-icons {
+            font-size: 80px;
+            color: var(--primary);
+        }
+
+        .hero h2 {
+            font-size: 34px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 0.25px;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .hero .location {
+            font-size: 14px;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .hero .location .material-icons {
+            font-size: 18px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 24px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .material-icons {
+            font-size: 28px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: var(--shadow-1);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-3);
+            transform: translateY(-4px);
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--on-surface);
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--on-surface-secondary);
+            margin-bottom: 16px;
+        }
+
+        .card-text {
+            font-size: 14px;
+            color: var(--on-surface-secondary);
+            line-height: 1.7;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: var(--shadow-1);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--on-surface-secondary);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow-1);
+        }
+
+        .skill-card h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Experience */
+        .experience-item {
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: var(--shadow-1);
+            padding: 24px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .experience-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--on-surface);
+        }
+
+        .experience-company {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .experience-date {
+            font-size: 12px;
+            color: var(--on-surface-secondary);
+            background: var(--background);
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .experience-description {
+            font-size: 14px;
+            color: var(--on-surface-secondary);
+            line-height: 1.7;
+        }
+
+        .experience-description ul {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+
+        .experience-description li {
+            margin-bottom: 4px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-3);
+            transform: translateY(-4px);
+        }
+
+        .project-images {
+            display: flex;
+            gap: 8px;
+            padding: 16px;
+            background: var(--background);
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .project-image-placeholder {
+            min-width: 120px;
+            height: 220px;
+            background: linear-gradient(135deg, #E0E0E0 0%, #BDBDBD 100%);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--on-surface-secondary);
+            font-size: 12px;
+            border: 2px dashed var(--divider);
+        }
+
+        .project-image-placeholder .material-icons {
+            font-size: 48px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--on-surface);
+        }
+
+        .project-category {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--secondary);
+            background: var(--secondary-light);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .project-description {
+            font-size: 14px;
+            color: var(--on-surface-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tech-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: var(--on-primary);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--primary-dark);
+        }
+
+        .project-link.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .project-link.secondary:hover {
+            background: var(--primary-light);
+        }
+
+        .project-link .material-icons {
+            font-size: 18px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .contact-item {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow-1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .contact-item:hover {
+            box-shadow: var(--shadow-2);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon .material-icons {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .contact-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--on-surface);
+            margin-bottom: 4px;
+        }
+
+        .contact-info a,
+        .contact-info p {
+            font-size: 14px;
+            color: var(--on-surface-secondary);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary);
+        }
+
+        /* Education & Certifications */
+        .education-item {
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: var(--shadow-1);
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .education-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--on-surface);
+        }
+
+        .education-institution {
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .education-date {
+            font-size: 12px;
+            color: var(--on-surface-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--on-primary);
+            text-align: center;
+            padding: 32px 24px;
+            margin-top: 48px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-4);
+        }
+
+        .fab .material-icons {
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-bar {
+                height: 56px;
+                padding: 0 16px;
+            }
+
+            .app-bar-spacer {
+                height: 56px;
+            }
+
+            .hero {
+                padding: 48px 16px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- App Bar -->
+    <header class="app-bar">
+        <h1>Tran Ngoc Trong - Portfolio</h1>
+    </header>
+    <div class="app-bar-spacer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-avatar">
+            <span class="material-icons">person</span>
+        </div>
+        <h2>Tran Ngoc Trong</h2>
+        <p class="subtitle">Senior Mobile Engineer</p>
+        <p class="location">
+            <span class="material-icons">location_on</span>
+            Gia Dinh Ward, Ho Chi Minh City, Vietnam
+        </p>
+    </section>
+
+    <div class="container">
+        <!-- Summary -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">info</span>
+                About Me
+            </h3>
+            <div class="summary-card">
+                <p>
+                    Highly motivated and results-oriented mobile developer with <strong>7 years of experience</strong> in designing and developing cross-platform mobile applications. Passionate about delivering high-quality mobile applications and always looking for opportunities to contribute my skills and experience to innovative projects. I have developed expertise in building performant and user-centric mobile experiences. Always open to learning and growing.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">code</span>
+                Technical Skills
+            </h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4><span class="material-icons">smartphone</span> Mobile Development</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">iOS</span>
+                        <span class="skill-tag">Android</span>
+                        <span class="skill-tag">Cross-Platform</span>
+                        <span class="skill-tag">Expo</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4><span class="material-icons">web</span> Frontend</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Redux</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4><span class="material-icons">storage</span> Backend & APIs</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">RESTful APIs</span>
+                        <span class="skill-tag">JSON</span>
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4><span class="material-icons">build</span> Tools & Architecture</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Android SDK</span>
+                        <span class="skill-tag">UI Components</span>
+                        <span class="skill-tag">Activity/Fragment</span>
+                        <span class="skill-tag">Agile/Scrum</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">work</span>
+                Professional Experience
+            </h3>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h4 class="experience-title">Mobile Developer</h4>
+                        <p class="experience-company">DAOUKIWOOM INNOVATION CO., LTD</p>
+                    </div>
+                    <span class="experience-date">01/2025 - Present</span>
+                </div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Developed and maintenance of the Stock Trading Platform developed based on the Kiwoom Platform for Kiwoom Indonesia,
+Finansia (in Thailand).</li>
+                        <li>Collaborated directly with the Korean team to clarify tasks and requirements.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h4 class="experience-title">Mobile Application Developer</h4>
+                        <p class="experience-company">M_Service JSC</p>
+                    </div>
+                    <span class="experience-date">09/2020 - 01/2025</span>
+                </div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Developed a comprehensive insurance policy system including 11 services: Car Damage, Motorcycle, Flight Delay Insurance, etc.</li>
+                        <li>Optimized existing code using MVVM for better performance and reliability, reducing application crash rate by 10% in the next release</li>
+                        <li>Created and released a Compulsory Motor Vehicle insurance module (legally required product)</li>
+                        <li>Mentored team members, reducing their average time to resolve high-priority bugs by 70% within 3 months</li>
+                        <li>Handled incident monitoring notifications, 80% of all incident processed within 1 hour</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">apps</span>
+                Featured Projects
+            </h3>
+            <div class="projects-grid">
+
+                <!-- HERO Invest -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <!-- <div class="project-image-placeholder" src=""> -->
+                            <img src="images/img-hero-indo-1.webp" class="project-image-placeholder" alt="HERO Invest">
+                            <!-- <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1 -->
+                        <!-- </div> -->
+                        <img class="project-image-placeholder" src="images/img-hero-indo-2.webp">
+                            <!-- <span class="material-icons">add_photo_alternate</span> -->
+                            <!-- Screenshot 2 -->
+                        </img>
+                        <img src="images/img-hero-indo-3.webp" class="project-image-placeholder">
+                            <!-- <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3 -->
+                        </img>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">FinTech</span>
+                        <h4 class="project-title">HERO Invest Saham & Reksadana</h4>
+                        <p class="project-description">
+                            A comprehensive stock and mutual fund investment platform built on the Kiwoom Platform. Features real-time stock trading, portfolio management, and financial analytics for Indonesian market investors.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Redux</span>
+                            <span class="tech-tag">WebSocket</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=kr.co.daou.kiwoomherosg" target="_blank" class="project-link">
+                                <span class="material-icons">android</span>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auto Physical Insurance -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 2
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">InsurTech</span>
+                        <h4 class="project-title">Auto Physical Insurance (MoMo)</h4>
+                        <p class="project-description">
+                            Integrated insurance module within MoMo super-app allowing users to purchase auto physical damage insurance. Streamlined the entire insurance purchase flow with vehicle insurability checks and instant policy issuance.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">MVVM</span>
+                            <span class="tech-tag">MoMo SDK</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://page.momoapp.vn/8RBhajrWwCb" target="_blank" class="project-link">
+                                <span class="material-icons">open_in_new</span>
+                                Open in MoMo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compulsory Moto -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 2
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">InsurTech</span>
+                        <h4 class="project-title">Compulsory Motor Insurance (MoMo)</h4>
+                        <p class="project-description">
+                            Legally mandated motor vehicle insurance module integrated into MoMo. Developed complete UX/UI for insurance purchase flow, managed renewal process for insurance purchases, and ensured compliance with Vietnamese regulations.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">MVVM</span>
+                            <span class="tech-tag">MoMo SDK</span>
+                            <span class="tech-tag">Local Storage</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://page.momoapp.vn/uD36zC449wi" target="_blank" class="project-link">
+                                <span class="material-icons">open_in_new</span>
+                                Open in MoMo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sheet Music -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 2
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Music & Entertainment</span>
+                        <h4 class="project-title">Sheet Music</h4>
+                        <p class="project-description">
+                            A Flutter app for viewing and managing music sheets. Support tablet layouts with specialized two-page viewing mode. Connects to Google Firebase for music purchases, includes bookmarking and offline capabilities.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">Dart</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Google Play</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.apollo.sheetnhac" target="_blank" class="project-link">
+                                <span class="material-icons">android</span>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bible Connect -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 2
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Lifestyle & Religious</span>
+                        <h4 class="project-title">Bible Connect - Pray & Share</h4>
+                        <p class="project-description">
+                            A spiritual companion app for Bible reading, prayer journaling, and community sharing. Features daily devotionals, verse bookmarking, and social features to connect with fellow believers.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Redux</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.apollo.bible_connect" target="_blank" class="project-link">
+                                <span class="material-icons">android</span>
+                                Google Play
+                            </a>
+                            <a href="https://apps.apple.com/vn/app/bible-connect-pray-share/id6757646534" target="_blank" class="project-link secondary">
+                                <span class="material-icons">apple</span>
+                                App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Serene -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 1
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 2
+                        </div>
+                        <div class="project-image-placeholder">
+                            <span class="material-icons">add_photo_alternate</span>
+                            Screenshot 3
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Health & Wellness</span>
+                        <h4 class="project-title">Serene - Meditation & Mindfulness</h4>
+                        <p class="project-description">
+                            A meditation and mindfulness app focused on Buddhist meditation practices with a minimalist, zen-inspired aesthetic. Features guided sessions, timer, mood journaling, and progress tracking.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Redux Toolkit</span>
+                            <span class="tech-tag">TTS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.apollo.serene" target="_blank" class="project-link">
+                                <span class="material-icons">android</span>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Education & Certifications -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">school</span>
+                Education & Certifications
+            </h3>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <h4 class="education-title">Accomplished Software Engineer - Hackerrank</h4>
+                        <p class="education-institution">Hackerrank</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <h4 class="education-title">Introduction to Leadership and Management for Developers</h4>
+                        <p class="education-institution">Pluralsight</p>
+                    </div>
+                    <span class="education-date">03/2022</span>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <h4 class="education-title">Intermediate Algorithms - Big-O Coding</h4>
+                        <p class="education-institution">Big-O Coding</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <h4 class="education-title">Bachelor's Degree - Software Engineering</h4>
+                        <p class="education-institution">University of Technology and Education - Software Engineering</p>
+                    </div>
+                    <span class="education-date">08/2016 - 10/2020</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section">
+            <h3 class="section-title">
+                <span class="material-icons">contact_mail</span>
+                Get In Touch
+            </h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span class="material-icons">email</span>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <a href="mailto:trong.4203@gmail.com">trong.4203@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span class="material-icons">phone</span>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Phone</h4>
+                        <a href="tel:+84398472039">+84 398 472 039</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span class="material-icons">link</span>
+                    </div>
+                    <div class="contact-info">
+                        <h4>LinkedIn</h4>
+                        <a href="https://www.linkedin.com/in/trong-tran-ab2118171" target="_blank">linkedin.com/in/trong-tran</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span class="material-icons">location_on</span>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Location</h4>
+                        <p>Gia Dinh Ward, Ho Chi Minh City</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Tran Ngoc Trong. All rights reserved.</p>
+    </footer>
+
+    <!-- FAB - Scroll to top -->
+    <a href="#" class="fab" title="Back to top">
+        <span class="material-icons">arrow_upward</span>
+    </a>
+
+    <script>
+        // Smooth scroll for FAB
+        document.querySelector('.fab').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Show/hide FAB based on scroll position
+        window.addEventListener('scroll', function() {
+            const fab = document.querySelector('.fab');
+            if (window.scrollY > 300) {
+                fab.style.opacity = '1';
+                fab.style.pointerEvents = 'auto';
+            } else {
+                fab.style.opacity = '0';
+                fab.style.pointerEvents = 'none';
+            }
+        });
+
+        // Initial state
+        document.querySelector('.fab').style.opacity = '0';
+        document.querySelector('.fab').style.pointerEvents = 'none';
+    </script>
+</body>
+</html>
