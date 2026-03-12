@@ -82,8 +82,8 @@
         }
 
         .hero-avatar {
-            width: 160px;
-            height: 160px;
+            width: 200px;
+            height: 200px;
             border-radius: 50%;
             background: var(--surface);
             margin: 0 auto 24px;
@@ -616,6 +616,97 @@
         .animate-in {
             animation: fadeInUp 0.5s ease forwards;
         }
+
+        /* Image Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px;
+        }
+        .image-modal.active {
+            display: flex;
+        }
+        .image-modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+            object-fit: contain;
+            animation: modalIn 0.2s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .image-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #fff;
+            font-size: 20px;
+            transition: background 0.2s;
+        }
+        .image-modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .image-modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #fff;
+            font-size: 24px;
+            transition: background 0.2s, opacity 0.2s;
+            z-index: 1;
+        }
+        .image-modal-nav:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .image-modal-nav:disabled {
+            opacity: 0.2;
+            cursor: default;
+        }
+        .image-modal-prev { left: 16px; }
+        .image-modal-next { right: 16px; }
+        .image-modal-counter {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            background: rgba(0,0,0,0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        .project-image-placeholder {
+            cursor: zoom-in;
+        }
     </style>
 </head>
 <body>
@@ -628,7 +719,8 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-avatar">
-            <span class="material-icons">person</span>
+            <img src="images/avatar.jpg" alt="Avatar" style="width:100%;height:100%; object-fit:contain">
+            <!-- <span class="material-icons">person</span> -->
         </div>
         <h2>Tran Ngoc Trong</h2>
         <p class="subtitle">Senior Mobile Engineer</p>
@@ -685,7 +777,7 @@
                         <span class="skill-tag">RESTful APIs</span>
                         <span class="skill-tag">JSON</span>
                         <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">GraphQL</span>
+                        <span class="skill-tag">NodeJS</span>
                     </div>
                 </div>
                 <div class="skill-card">
@@ -737,7 +829,7 @@ Finansia (in Thailand).</li>
                     <ul>
                         <li>Developed a comprehensive insurance policy system including 11 services: Car Damage, Motorcycle, Flight Delay Insurance, etc.</li>
                         <li>Optimized existing code using MVVM for better performance and reliability, reducing application crash rate by 10% in the next release</li>
-                        <li>Created and released a Compulsory Motor Vehicle insurance module (legally required product)</li>
+                        <li>Decreased user interaction time for 41 screens to under 1.5 seconds.</li>
                         <li>Mentored team members, reducing their average time to resolve high-priority bugs by 70% within 3 months</li>
                         <li>Handled incident monitoring notifications, 80% of all incident processed within 1 hour</li>
                     </ul>
@@ -756,18 +848,10 @@ Finansia (in Thailand).</li>
                 <!-- HERO Invest -->
                 <div class="project-card">
                     <div class="project-images">
-                        <!-- <div class="project-image-placeholder" src=""> -->
-                            <img src="images/img-hero-indo-1.webp" class="project-image-placeholder" alt="HERO Invest">
-                            <!-- <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 1 -->
-                        <!-- </div> -->
+                        <img src="images/img-hero-indo-1.webp" class="project-image-placeholder" alt="HERO Invest">
                         <img class="project-image-placeholder" src="images/img-hero-indo-2.webp">
-                            <!-- <span class="material-icons">add_photo_alternate</span> -->
-                            <!-- Screenshot 2 -->
                         </img>
                         <img src="images/img-hero-indo-3.webp" class="project-image-placeholder">
-                            <!-- <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 3 -->
                         </img>
                     </div>
                     <div class="project-content">
@@ -819,7 +903,7 @@ Finansia (in Thailand).</li>
                         <div class="project-links">
                             <a href="https://page.momoapp.vn/8RBhajrWwCb" target="_blank" class="project-link">
                                 <span class="material-icons">open_in_new</span>
-                                Open in MoMo
+                                Open in MoMo App
                             </a>
                         </div>
                     </div>
@@ -850,7 +934,7 @@ Finansia (in Thailand).</li>
                         <div class="project-links">
                             <a href="https://page.momoapp.vn/uD36zC449wi" target="_blank" class="project-link">
                                 <span class="material-icons">open_in_new</span>
-                                Open in MoMo
+                                Open in MoMo App
                             </a>
                         </div>
                     </div>
@@ -859,18 +943,16 @@ Finansia (in Thailand).</li>
                 <!-- Sheet Music -->
                 <div class="project-card">
                     <div class="project-images">
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 1
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 2
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 3
-                        </div>
+                        <img src="images/img_sheetnhac_1.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_sheetnhac_2.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_sheetnhac_3.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_sheetnhac_4.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_sheetnhac_5.webp" class="project-image-placeholder">
+                        </img>
                     </div>
                     <div class="project-content">
                         <span class="project-category">Music & Entertainment</span>
@@ -893,21 +975,52 @@ Finansia (in Thailand).</li>
                     </div>
                 </div>
 
+                <!-- Serene -->
+                <div class="project-card">
+                    <div class="project-images">
+                        <img src="images/img_serene_1.png" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_serene_2.png" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_serene_3.png" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_serene_4.png" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_serene_5.png" class="project-image-placeholder">
+                        </img>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Health & Wellness</span>
+                        <h4 class="project-title">Serene - Meditation & Mindfulness</h4>
+                        <p class="project-description">
+                            A meditation and mindfulness app focused on Buddhist meditation practices with a minimalist, zen-inspired aesthetic. Features guided sessions, timer, mood journaling, and progress tracking.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Redux Toolkit</span>
+                            <span class="tech-tag">TTS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.apollo.serene" target="_blank" class="project-link">
+                                <span class="material-icons">android</span>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Bible Connect -->
                 <div class="project-card">
                     <div class="project-images">
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 1
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 2
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 3
-                        </div>
+                        <img src="images/img_bible_connect_1.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_bible_connect_2.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_bible_connect_3.webp" class="project-image-placeholder">
+                        </img>
+                        <img src="images/img_bible_connect_4.webp" class="project-image-placeholder">
+                        </img>
                     </div>
                     <div class="project-content">
                         <span class="project-category">Lifestyle & Religious</span>
@@ -929,43 +1042,6 @@ Finansia (in Thailand).</li>
                             <a href="https://apps.apple.com/vn/app/bible-connect-pray-share/id6757646534" target="_blank" class="project-link secondary">
                                 <span class="material-icons">apple</span>
                                 App Store
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Serene -->
-                <div class="project-card">
-                    <div class="project-images">
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 1
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 2
-                        </div>
-                        <div class="project-image-placeholder">
-                            <span class="material-icons">add_photo_alternate</span>
-                            Screenshot 3
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-category">Health & Wellness</span>
-                        <h4 class="project-title">Serene - Meditation & Mindfulness</h4>
-                        <p class="project-description">
-                            A meditation and mindfulness app focused on Buddhist meditation practices with a minimalist, zen-inspired aesthetic. Features guided sessions, timer, mood journaling, and progress tracking.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React Native</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">Redux Toolkit</span>
-                            <span class="tech-tag">TTS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.apollo.serene" target="_blank" class="project-link">
-                                <span class="material-icons">android</span>
-                                Google Play
                             </a>
                         </div>
                     </div>
@@ -1033,7 +1109,7 @@ Finansia (in Thailand).</li>
                     </div>
                     <div class="contact-info">
                         <h4>Email</h4>
-                        <a href="mailto:trong.4203@gmail.com">trong.4203@gmail.com</a>
+                        <a href="mailto:trong.it203@gmail.com">trong.it203@gmail.com</a>
                     </div>
                 </div>
                 <div class="contact-item">
@@ -1042,7 +1118,7 @@ Finansia (in Thailand).</li>
                     </div>
                     <div class="contact-info">
                         <h4>Phone</h4>
-                        <a href="tel:+84398472039">+84 398 472 039</a>
+                        <a href="tel:+84398497203">+84 398 497 203</a>
                     </div>
                 </div>
                 <div class="contact-item">
@@ -1077,7 +1153,75 @@ Finansia (in Thailand).</li>
         <span class="material-icons">arrow_upward</span>
     </a>
 
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <button class="image-modal-close" id="imageModalClose">
+            <span class="material-icons">close</span>
+        </button>
+        <button class="image-modal-nav image-modal-prev" id="imageModalPrev">
+            <span class="material-icons">chevron_left</span>
+        </button>
+        <img id="imageModalImg" src="" alt="Preview">
+        <button class="image-modal-nav image-modal-next" id="imageModalNext">
+            <span class="material-icons">chevron_right</span>
+        </button>
+        <div class="image-modal-counter" id="imageModalCounter"></div>
+    </div>
+
     <script>
+        // Image modal with slide navigation
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('imageModalImg');
+        const modalPrev = document.getElementById('imageModalPrev');
+        const modalNext = document.getElementById('imageModalNext');
+        const modalCounter = document.getElementById('imageModalCounter');
+
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function showImage(index) {
+            currentIndex = index;
+            modalImg.src = currentImages[currentIndex];
+            modalCounter.textContent = (currentIndex + 1) + ' / ' + currentImages.length;
+            modalPrev.disabled = currentIndex === 0;
+            modalNext.disabled = currentIndex === currentImages.length - 1;
+        }
+
+        document.querySelectorAll('.project-image-placeholder').forEach(img => {
+            img.addEventListener('click', () => {
+                const siblings = Array.from(
+                    img.closest('.project-images').querySelectorAll('.project-image-placeholder')
+                );
+                currentImages = siblings.map(s => s.src);
+                modal.classList.add('active');
+                showImage(siblings.indexOf(img));
+            });
+        });
+
+        modalPrev.addEventListener('click', e => {
+            e.stopPropagation();
+            if (currentIndex > 0) showImage(currentIndex - 1);
+        });
+
+        modalNext.addEventListener('click', e => {
+            e.stopPropagation();
+            if (currentIndex < currentImages.length - 1) showImage(currentIndex + 1);
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            modalImg.src = '';
+        }
+
+        document.getElementById('imageModalClose').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && currentIndex > 0) showImage(currentIndex - 1);
+            if (e.key === 'ArrowRight' && currentIndex < currentImages.length - 1) showImage(currentIndex + 1);
+        });
+
         // Smooth scroll for FAB
         document.querySelector('.fab').addEventListener('click', function(e) {
             e.preventDefault();
